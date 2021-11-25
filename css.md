@@ -361,6 +361,7 @@ border-radius: 10px;
 opacity: 0.95;
 padding: inherit;
 width: fit-content;
+max-width: inherit;
 }
 .occurenceStyle{
   margin: auto;
@@ -372,4 +373,18 @@ width: fit-content;
   flex: none;
   max-width: none;
   padding-left: 5px;
+}
+.labels
+{
+  top: 234px;
+left: 228px;
+width: 125px;
+height: 17px;
+text-align: center;
+font: normal normal medium 14px/17px Helvetica Neue;
+letter-spacing: 0px;
+color: #35488D;
+text-transform: uppercase;
+opacity: 1;
+display: inline;
 }
