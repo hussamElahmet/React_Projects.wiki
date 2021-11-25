@@ -1,6 +1,7 @@
 import React from "react";
 import { CCol, CFormGroup, CInput, CSwitch, CCardTitle } from "@coreui/react";
 import { DAYS } from "constants/clinic";
+import "../../../scss/style.scss";
 
 const ClinicOccurrences = ({ register }) => {
   const renderTime = (item, type) => (
@@ -18,7 +19,7 @@ const ClinicOccurrences = ({ register }) => {
 
   const Rows = DAYS.map((item) => (
     <CFormGroup row className="bg-light py-3 occurenceStyle" key={item}>
-      <CCol md="1" style={{ textTransform: "capitalize" }}>
+      <CCol md="2" style={{ textTransform: "capitalize" }}>
         {item}
       </CCol>
       <CCol md="1">
@@ -30,8 +31,8 @@ const ClinicOccurrences = ({ register }) => {
           innerRef={register}
         />
       </CCol>
-      <CCol md="2">{renderTime(item, "from")}</CCol>
-      <CCol md="2">{renderTime(item, "to")}</CCol>
+      <CCol md="2" style={{width:"fit-content"}}>{renderTime(item, "from")}</CCol>
+      <CCol md="2"   style={{width:"fit-content"}}>{renderTime(item, "to")}</CCol>
       <CCol md="2">{renderSlotTime(item)}</CCol>
     </CFormGroup>
   ));
@@ -43,7 +44,7 @@ const ClinicOccurrences = ({ register }) => {
         </CCol>
       </CFormGroup>
       <CFormGroup row className="bg-secondary py-3 occurrencesheader">
-        <CCol md="1">Day</CCol>
+        <CCol md="2">Day</CCol>
         <CCol md="1">Active</CCol>
         <CCol md="2">From</CCol>
         <CCol md="2">To</CCol>
