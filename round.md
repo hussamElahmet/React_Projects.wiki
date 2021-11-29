@@ -1,3 +1,4 @@
+`
 import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useHistory } from "react-router-dom";
@@ -19,6 +20,7 @@ import {
   CCardTitle, CButton,
   CCardSubtitle,
   CCardImg,
+  CCardText,
 } from "@coreui/react";
 import {
   PARTICIPANT_JOINED_ROUND,
@@ -38,6 +40,7 @@ import {
   ATTENDANCE_TYPE_LEAVING,
   ATTENDANCE_TYPE_ENTERING,
 } from "constants/constants";
+import "../../../scss/style.scss";
 import RatingForm from "views/pages/patient/screens/clinic-process/RatingForm";
 import { confirmAlert } from "react-confirm-alert";
 import OrganizerControls from "./OrganizerControls";
@@ -49,7 +52,10 @@ import { FETCH_ROUND } from "actions/rounds/types";
 import { ROUND_STATUS_SCHEDULED, ROUND_STATUS_STARTED } from "constants/constants";
 import CIcon from "@coreui/icons-react";
 import { cilLocationPin, cilScreenDesktop } from "@coreui/icons";
+import Card from "views/pages/payment/screens/Card";
 // 
+
+
 const RoundConference = ({ match }) => {
   const history = useHistory();
   const dispatch = useDispatch();
@@ -368,156 +374,145 @@ const RoundConference = ({ match }) => {
       <CCol xs="12">
         <CRow>
           <CCol xs="8" className="round-vedio m-0 p-0">
+            <CButton className="btn btn-primary btn-lg " style={{ textAlign: "center", borderRadius: "20px", boxShadow: "2px 16px 6px #35488d;", backgroundColor: "#35488D", width: "20%", boxShadow: "0px 2px 3px blue" }}>JOIN MEETING</CButton>
+
           </CCol>
           <CCol xs="4" style={{ height: "auto", width: "auto" }} className="m-0 p-0">
             <CCol xs="12" className="round-info" >
-              <CCard className="border-0">
-                <h3 className="text-left font-bold m-0 mt-2 " style={{ fontSize: "x-large", opacity: "1", color: "#35488D" }}>Round Info</h3>
-                <CCardSubtitle className="text-left" style={{ fontSize: "medium", opacity: "1", color: "#35488D", letterSpacing: "0px", marginTop: "4px" }}>The impact of phisic round on the attiude of medical students towwards phyisic as and career</CCardSubtitle>
-                <div className="d-flex" style={{marginTop:"20px"}}>
-                  <CCardImg src="https://picsum.photos/200/300?random=1" style={{ width: "60px", height: "60px", borderRadius: "50%", marginTop: "3px" }} />
-                  <div className="mt-3" >
-                  <h3 className="font-bold" style={{paddingLeft:"14px",fontSize:"15px",textAlign:"left"}}>Ahmed shaban</h3>
-                  <p style={{paddingLeft:"14px",fontSize:"15px",textAlign:"left"}}>Oginizer</p>
-                  <h3 className="font-bold" style={{paddingLeft:"14px",fontSize:"15px",textAlign:"left"}}>Time</h3>
-                  <p style={{paddingLeft:"14px",fontSize:"15px",textAlign:"left"}}>09:00 AM - 08:30 PM</p>
-                  <CButton className="btn btn-danger mb-5 text-center item-align-center" style={{boxShadow:"0px 2px 3px red",borderRadius:"20px"}} >RoundInfo</CButton>
-                  </div>
+              <CCard className="border-0 mb-0">
+                <CCardTitle> <h3 className="text-left font-bold m-0 mt-2 " style={{ fontSize: "x-large", opacity: "1", color: "#35488D", fontWeight: "700" }}>Round Info</h3></CCardTitle>
+                <CCardSubtitle className="text-left" style={{ fontSize: "medium", opacity: "1", color: "#35488D", letterSpacing: "0px", marginTop: "14px" }}>The impact of phisic round on the attiude of medical students towwards phyisic as and career</CCardSubtitle>
+                <CRow className="mt-5">
+                  <CCol xs="2" >
+                    <CCardImg src="https://cdn.pixabay.com/photo/2018/08/28/12/41/avatar-3637425_960_720.png" style={{ width: "60px", height: "60px", borderRadius: "50%", marginTop: "7px", objectFit: "cover" }} />
+                  </CCol>
+                  <CCol>
+                    <h3 className="font-weight-bold" style={{ paddingLeft: "14px", fontSize: "15px", textAlign: "left" }}>Ahmed shaban</h3>
+                    <p style={{ paddingLeft: "14px", fontSize: "15px", textAlign: "left" }}>Oginizer</p>
+                    <h3 className="font-weight-bold" style={{ paddingLeft: "14px", fontSize: "15px", textAlign: "left" }}>Time</h3>
+                    <p style={{ paddingLeft: "14px", fontSize: "15px", textAlign: "left" }}>09:00 AM - 08:30 PM</p>
+                  </CCol>
 
-                </div>
-
-
+                </CRow>
+                <CRow>
+                  <CCol>
+                    <CButton className="btn btn-danger mb-5 text-center item-align-center" style={{ boxShadow: "0px 2px 6px red", borderRadius: "20px", width: "142px" }} >END ROUND</CButton>
+                  </CCol>
+                </CRow>
               </CCard>
-
-
-
             </CCol>
             <CCol xs="12" className="participants">
+              <CCardTitle ><h3 style={{ fontWeight: "650", textAlign: "left", color: "#35488D" }}>Participants</h3></CCardTitle>
+              <CRow>
+                <CCol xs="2">
+                  <CCardImg src="https://cdn.pixabay.com/photo/2018/08/28/12/41/avatar-3637425_960_720.png" style={{ width: "60px", height: "60px", borderRadius: "50%", marginTop: "7px", objectFit: "cover" }} />
+                </CCol>
+                <CCol xs="8">
+                  <CCardTitle ><h3 style={{ fontWeight: "600", textAlign: "left", color: "#35488D", marginTop: "7%" }}>Hussam Elahmet</h3></CCardTitle>
+                </CCol>
+                <CCol >
+                  <CButton class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" />
+                </CCol>
+              </CRow>
+              <CRow>
+                <CCol>
+                  <CButton className="btn btn-primary btn-lg" style={{ textAlign: "center", borderRadius: "20px", boxShadow: "0px 3px 3px #0000003E;", backgroundColor: "#35488D", width: "40%" }}>SWITCH</CButton>
+                </CCol>
+              </CRow>
             </CCol>
           </CCol>
 
+
+
+
+          {/* <div className="d-flex" style={{marginTop:"20px"}}>
+                  <CCardImg src="https://picsum.photos/200/300?random=1" style={{ width: "60px", height: "60px", borderRadius: "50%", marginTop: "3px" }} />
+                      <div className="mt-3 text-align-center justify-content-center" >
+                      <h3 className="font-weight-bold" style={{paddingLeft:"14px",fontSize:"15px",textAlign:"left"}}>Ahmed shaban</h3>
+                      <p style={{paddingLeft:"14px",fontSize:"15px",textAlign:"left"}}>Oginizer</p>
+                      <h3 className="font-weight-bold" style={{paddingLeft:"14px",fontSize:"15px",textAlign:"left"}}>Time</h3>
+                      <p style={{paddingLeft:"14px",fontSize:"15px",textAlign:"left"}}>09:00 AM - 08:30 PM</p>
+                      <CButton className="btn btn-danger mb-5 text-center item-align-center" style={{boxShadow:"0px 2px 6px red",borderRadius:"20px"}} >END ROUND</CButton>
+                      </div>
+
+                </div> */}
           {/* share a case */}
           <CCol xs="12">
-            <CCard className="text-theme-blue p-4 clinic-card mt-5">
-              <CCardBody className="p-0">
-                <CRow className="align-items-center justify-content-between">
-                  <CCol>
-                    <CRow className="align-items-center">
-                      <CCol className="d-flex flex-column">
-                        <CCardTitle className="clinic-title avh-font-bold float-left w-fcontent">
-                          DATE
-                        </CCardTitle>
-                        <CCardSubtitle className="clinic-subtitle float-left w-fcontent">
-                          test
-                        </CCardSubtitle>
-                      </CCol>
-                      <CCol className="d-flex flex-column">
-                        <CCardTitle className="clinic-title avh-font-bold float-left w-fcontent">TIME</CCardTitle>
-                        <CCardSubtitle className="clinic-subtitle float-left w-fcontent">
-                          test2
-                        </CCardSubtitle>
-                      </CCol>
-                      <CCol className="d-flex flex-column">
-                        <CCardTitle className="clinic-title avh-font-bold float-left w-fcontent">Spoker</CCardTitle>
-                        <CCardSubtitle className="clinic-subtitle float-left w-fcontent">
-                          test3
-                        </CCardSubtitle>
-                      </CCol>
-                      <CCol className="d-flex flex-column">
-                        <CCardTitle className="clinic-title avh-font-bold float-left w-fcontent">Unit</CCardTitle>
-                        <CCardSubtitle className="clinic-subtitle float-left w-fcontent">
-                          test4
-                        </CCardSubtitle>
-                      </CCol>
-                      <CCol className="d-flex flex-column">
-                        <CRow>
-                          <CCol xs="auto" className="d-flex flex-column">
+            <CCard className="mt-5 p-5 share-section text-theme-blue"  >
+              <CCardTitle className="text-left mt-2" style={{ marginBottom: "30px" }}><h3 className="round-title-style">Participants</h3></CCardTitle>
+              <CRow>
+                <CCol className="justify-content-center">
+                  <CLabel>Available Speakers:</CLabel>
+                  <CSelect
+                    value={selectedSpeaker}
+                    onChange={(event) => setSelectedSpeaker(event.target.value)}
+                  >
+                    <optionConsultants value={0}>Select Speaker</optionConsultants>
+                    {renderSpeakerOption()}
+                  </CSelect>
+                </CCol>
 
-                          </CCol>
-                          <CCol xs="auto" className="d-flex flex-column p-0">
-                            <CCardTitle className="clinic-title avh-font-bold float-left w-fcontent">TYPE</CCardTitle>
-                            <CCardSubtitle className="clinic-subtitle float-left w-fcontent">test6</CCardSubtitle>
-                          </CCol>
-                        </CRow>
-                      </CCol>
-                      <CCol className="d-flex flex-column">
+                <CCol className="justify-content-center">
+                  <CLabel>Available Speakers:</CLabel>
+                  <CSelect
+                    value={selectedSpeaker}
+                    onChange={(event) => setSelectedSpeaker(event.target.value)}
+                  >
+                    <optionConsultants value={0}>Select Speaker</optionConsultants>
+                    {renderSpeakerOption()}
+                  </CSelect>
+                </CCol>
 
-                        <CButton
-                          color="dark"
-                          onClick={() => history.push("/rounds/my-rounds")}
-                        >
-                          Cancel
-                        </CButton>
-                      </CCol>
-                    </CRow>
-                  </CCol>
-                </CRow>
-              </CCardBody>
+
+                <CCol className="justify-content-center">
+                  <CLabel>Available Speakers:</CLabel>
+                  <CSelect
+                    value={selectedSpeaker}
+                    onChange={(event) => setSelectedSpeaker(event.target.value)}
+                  >
+                    <optionConsultants value={0}>Select Speaker</optionConsultants>
+                    {renderSpeakerOption()}
+                  </CSelect>
+                </CCol>
+
+
+                <CCol className="justify-content-center">
+                  <CButton className="btn btn-primary btn-lg" style={{ textAlign: "center", borderRadius: "20px", boxShadow: "0px 3px 3px #0000003E;", backgroundColor: "#35488D", width: "56%" }}>SHARE</CButton>
+                </CCol>
+
+              </CRow>
             </CCard>
           </CCol>
           {/* ----------- */}
-
-
-
-          {/* Info of patient */}
           <CCol xs="12">
-            <CCard className="text-theme-blue p-4 clinic-card mt-5">
-              <CCardBody className="p-0">
-                <CRow className="align-items-center justify-content-between">
-                  <CCol>
-                    <CRow className="align-items-center">
-                      <CCol className="d-flex flex-column">
-                        <CCardTitle className="clinic-title avh-font-bold float-left w-fcontent">
-                          DATE
-                        </CCardTitle>
-                        <CCardSubtitle className="clinic-subtitle float-left w-fcontent">
-                          test
-                        </CCardSubtitle>
-                      </CCol>
-                      <CCol className="d-flex flex-column">
-                        <CCardTitle className="clinic-title avh-font-bold float-left w-fcontent">TIME</CCardTitle>
-                        <CCardSubtitle className="clinic-subtitle float-left w-fcontent">
-                          test2
-                        </CCardSubtitle>
-                      </CCol>
-                      <CCol className="d-flex flex-column">
-                        <CCardTitle className="clinic-title avh-font-bold float-left w-fcontent">Spoker</CCardTitle>
-                        <CCardSubtitle className="clinic-subtitle float-left w-fcontent">
-                          test3
-                        </CCardSubtitle>
-                      </CCol>
-                      <CCol className="d-flex flex-column">
-                        <CCardTitle className="clinic-title avh-font-bold float-left w-fcontent">Unit</CCardTitle>
-                        <CCardSubtitle className="clinic-subtitle float-left w-fcontent">
-                          test4
-                        </CCardSubtitle>
-                      </CCol>
-                      <CCol className="d-flex flex-column">
-                        <CRow>
-                          <CCol xs="auto" className="d-flex flex-column">
-                            test5
-                          </CCol>
-                          <CCol xs="auto" className="d-flex flex-column p-0">
-                            <CCardTitle className="clinic-title avh-font-bold float-left w-fcontent">TYPE</CCardTitle>
-                            <CCardSubtitle className="clinic-subtitle float-left w-fcontent">test6</CCardSubtitle>
-                          </CCol>
-                        </CRow>
-                      </CCol>
-                      <CCol className="d-flex flex-column">
-
-                        <CButton
-                          color="dark"
-                          onClick={() => history.push("/rounds/my-rounds")}
-                        >
-                          Cancel
-                        </CButton>
-                      </CCol>
-                    </CRow>
-                  </CCol>
-                </CRow>
-              </CCardBody>
+            <CCard className="mt-5 p-5 share-section text-theme-blue"  >
+              <CRow>
+                <CCol >
+                  <CCardImg src="https://cdn.pixabay.com/photo/2018/08/28/12/41/avatar-3637425_960_720.png" style={{ width: "60px", height: "60px", borderRadius: "50%", marginTop: "7px", objectFit: "cover" }} />
+                </CCol>
+                <CCol className="d-flex flex-column justify-content-center">
+                  <h3 style={{ fontWeight: "bolder", whiteSpace: "nowrap", marginBottom: "8px" }}>Test title</h3>
+                  <p className="text-nowrap">To suppress warnings specific.</p>
+                </CCol>
+                <CCol className="d-flex flex-column justify-content-center">
+                  <h3 style={{ fontWeight: "bolder", whiteSpace: "nowrap", marginBottom: "8px" }}>Test title</h3>
+                  <p className="text-nowrap">To suppress warnings specific.</p>
+                </CCol>
+                <CCol className="d-flex flex-column justify-content-center">
+                  <h3 style={{ fontWeight: "bolder", whiteSpace: "nowrap", marginBottom: "8px" }}>Test title</h3>
+                  <p className="text-nowrap">To suppress warnings specific.</p>
+                </CCol>
+                <CCol className="d-flex flex-column justify-content-center">
+                  <h3 style={{ fontWeight: "bolder", whiteSpace: "nowrap", marginBottom: "8px" }}>Test title</h3>
+                  <p className="text-nowrap">To suppress warnings specific.</p>
+                </CCol>
+              </CRow>
             </CCard>
           </CCol>
+
+          {/* Info of patient */}
+
+          {renderPaitentDetails()}
           {/* ----------- */}
 
 
@@ -525,29 +520,14 @@ const RoundConference = ({ match }) => {
 
           {/* Info of tabs */}
           <CCol xs="12">
-            <CRow>
-              <CCol>
-                <CCard className="card-3d">
-                  <CCardBody>
-                    <CRow>
-                      <CCol xs="12">
+            <CCard className="mt-5 p-5 share-section text-theme-blue"  >
+              <CCardTitle className="text-left mt-2" style={{ marginBottom: "30px" }}><h3 className="round-title-style">CONSULATION NOTE</h3></CCardTitle>
 
-                      </CCol>
-                    </CRow>
-                  </CCardBody>
-                </CCard>
-                <CCard className="card-3d">
-                  {/* <CallsSection episodeId={episodeId} episode={episode} /> */}
-                  <CCardBody className="p-0">
-                    <CRow>
-                      <CCol md="12">
-
-                      </CCol>
-                    </CRow>
-                  </CCardBody>
-                </CCard>
-              </CCol>
-            </CRow>
+              <CCardBody className="text-right p-0">
+                <textarea class="form-control" id="exampleFormControlTextarea1" rows="5"></textarea>
+                <CButton className="btn btn-primary btn-lg" style={{ textAlign: "center", borderRadius: "20px", boxShadow: "0px 3px 3px #0000003E;", backgroundColor: "#35488D", width: "13%" }}>SAVE</CButton>
+              </CCardBody>
+            </CCard>
 
           </CCol>
           {/* ----------- */}
@@ -560,3 +540,4 @@ const RoundConference = ({ match }) => {
 };
 
 export default RoundConference;
+`
